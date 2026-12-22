@@ -29,7 +29,7 @@ export interface BlockOutput {
 }
 
 export interface BlockInput {
-  prev: PreviousBlockData;
+  prev_out?: PreviousBlockData;
 }
 
 export interface PreviousBlockData {
@@ -38,6 +38,6 @@ export interface PreviousBlockData {
 
 export interface Block {
   hash: string;
-  time: string;
-  height: string;
+  time: number;
+  height: number;
 }
