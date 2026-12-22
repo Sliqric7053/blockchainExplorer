@@ -23,7 +23,6 @@ export class GridComponent implements OnInit {
   dataSourceLength: number;
   @Output() action: EventEmitter<string> = new EventEmitter();
   displayedColumns: string[] = ['Block hash', 'Block time', 'Block height'];
-  now = new Date().getTime();
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
@@ -40,6 +39,10 @@ export class GridComponent implements OnInit {
   }
 
   applyFilter(filterValue: string) {
+    if (!this.dataSource) {
+      return;
+    }
+
     this.dataSource.filter = filterValue.trim().toLowerCase();
 
     if (this.dataSource.paginator) {

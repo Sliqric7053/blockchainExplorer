@@ -16,7 +16,7 @@ export class DialogComponent implements OnInit {
   dataSource$: Observable<BlockDetailsResults>;
   block: BlockDetailsResults;
   hash: string;
-  blogTotal = 0;
+  blockTotalBtc = 0;
 
   constructor(
     public dialogRef: MatDialogRef<DialogComponent>,
@@ -38,11 +38,12 @@ export class DialogComponent implements OnInit {
   processDetails() {
     this.dataSource$.subscribe(details => {
       this.block = details;
-      details.details.tx.map(transaction => {
-        transaction.out.map(outputItem => {
-          this.blogTotal += Number(outputItem.value);
-        });
-      });
+      const satoshis = details.details.tx.reduce(
+        (total, transaction) =>
+          total + transaction.out.reduce((sum, output) => sum + output.value, 0),
+        0
+      );
+      this.blockTotalBtc = satoshis / 100000000;
     });
   }
 }

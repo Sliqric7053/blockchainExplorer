@@ -5,23 +5,23 @@
   <p><b>Size:</b> {{ block.details.size }}</p>
   <h1>List of transactions</h1>
   <h3>
-    Output wallet addresses:
+    Sample output wallet addresses:
   </h3>
   <ul *ngFor="let transaction of block.details.tx.slice(1, 10)">
-    <li *ngIf="transaction.out[0].addr">{{ transaction.out[0].addr }}</li>
+    <li *ngIf="transaction.out[0]?.addr">{{ transaction.out[0]?.addr }}</li>
   </ul>
   <h3>
-    Input wallet addresses:
+    Sample input wallet addresses:
   </h3>
   <ul *ngFor="let transaction of block.details.tx.slice(1, 10); let tot">
-    <li *ngIf="transaction.inputs[0].prev">
-      {{ transaction.inputs[0].prev.addr }}
+    <li *ngIf="transaction.inputs[0]?.prev_out?.addr">
+      {{ transaction.inputs[0]?.prev_out?.addr }}
     </li>
   </ul>
   <br />
   <h2>
     Output total in BTC:
-    {{ blogTotal }}
+    {{ blockTotalBtc | number: '1.0-8' }}
   </h2>
 </div>
 <button mat-button (click)="closeDialog()" mat-flat-button color="primary">
